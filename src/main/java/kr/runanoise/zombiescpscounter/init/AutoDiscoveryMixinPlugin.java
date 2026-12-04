@@ -1,4 +1,4 @@
-package com.github.runa-noise.zombiescpscounter.init;
+package kr.runanoise.zombiescpscounter.init;
 
 import org.spongepowered.asm.lib.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
@@ -30,6 +30,7 @@ import java.util.zip.ZipInputStream;
 public class AutoDiscoveryMixinPlugin implements IMixinConfigPlugin {
     private static final List<AutoDiscoveryMixinPlugin> mixinPlugins = new ArrayList<>();
 
+    @SuppressWarnings("unused")
     public static List<AutoDiscoveryMixinPlugin> getMixinPlugins() {
         return mixinPlugins;
     }

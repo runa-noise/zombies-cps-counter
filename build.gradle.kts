@@ -14,9 +14,9 @@ plugins {
 val baseGroup: String by project
 val mcVersion: String by project
 val version: String by project
-val mixinGroup = "$baseGroup.mixin"
 val modid: String by project
 val transformerFile = file("src/main/resources/accesstransformer.cfg")
+val archiveName = "ZombiesCpsCounter1.8.9"
 
 // Toolchains:
 java {
@@ -52,9 +52,8 @@ loom {
 	    }
     }
     // If you don't want mixins, remove these lines
-    mixin {
-        defaultRefmapName.set("mixins.$modid.refmap.json")
-    }
+    @Suppress("UnstableApiUsage")
+    mixin { defaultRefmapName.set("mixins.$modid.refmap.json") }
 }
 
 tasks.compileJava {
@@ -88,14 +87,11 @@ dependencies {
     shadowImpl(kotlin("stdlib-jdk8"))
 
     // If you don't want mixins, remove these lines
-    shadowImpl("org.spongepowered:mixin:0.7.11-SNAPSHOT") {
-        isTransitive = false
-    }
+    shadowImpl("org.spongepowered:mixin:0.7.11-SNAPSHOT") { isTransitive = false }
     annotationProcessor("org.spongepowered:mixin:0.8.5-SNAPSHOT")
 
     // If you don't want to log in with your real minecraft account, remove this line
     runtimeOnly("me.djtheredstoner:DevAuth-forge-legacy:1.2.1")
-
 }
 
 // Tasks:
@@ -113,8 +109,7 @@ tasks.withType(org.gradle.jvm.tasks.Jar::class) {
         // If you don't want mixins, remove these lines
         this["TweakClass"] = "org.spongepowered.asm.launch.MixinTweaker"
         this["MixinConfigs"] = "mixins.$modid.json"
-	    if (transformerFile.exists())
-			this["FMLAT"] = "${modid}_at.cfg"
+	    if (transformerFile.exists()) this["FMLAT"] = "${modid}_at.cfg"
     }
 }
 
@@ -129,6 +124,7 @@ tasks.processResources {
     }
 
     rename("accesstransformer.cfg", "META-INF/${modid}_at.cfg")
+    from("LICENSE") { rename { "LICENSE.txt" } }
 }
 
 
@@ -154,6 +150,7 @@ tasks.shadowJar {
     }
 
     // If you want to include other dependencies and shadow them, you can relocate them in here
+    @Suppress("unused")
     fun relocate(name: String) = relocate(name, "$baseGroup.deps.$name")
 }
 
