@@ -56,8 +56,8 @@ object GuiHudEditor: GuiScreen() {
         hudElements.asReversed().forEach {
             if (it.isMouseOver(mouseX, mouseY)) {
                 draggingElement = it
-                dragOffsetX = mouseX - it.abstractX
-                dragOffsetY = mouseY - it.abstractY
+                dragOffsetX = mouseX - it.absoluteX
+                dragOffsetY = mouseY - it.absoluteY
                 return
             }
         }
