@@ -3,7 +3,7 @@ package kr.runanoise.zombiescpscounter.features
 import kr.runanoise.zombiescpscounter.SECOND
 import kr.runanoise.zombiescpscounter.config.ZccConfig
 import kr.runanoise.zombiescpscounter.fr
-import kr.runanoise.zombiescpscounter.hudeditor.HudUtils
+import kr.runanoise.zombiescpscounter.hudeditor.HudManager
 import kr.runanoise.zombiescpscounter.key
 import net.minecraftforge.client.event.MouseEvent
 import net.minecraftforge.client.event.RenderGameOverlayEvent
@@ -70,7 +70,7 @@ object ClickStats {
         val interval = describe("Interval", intervals)
         val hold = describe("Hold", holds)
 
-        fr.drawStringWithShadow(interval, HudUtils.getClickStatsX(interval), HudUtils.getClickStatsY(), 0xFFFFFF)
-        fr.drawStringWithShadow(hold, HudUtils.getClickStatsX(hold), HudUtils.getClickStatsY() + fr.FONT_HEIGHT, 0xFFFFFF)
+        fr.drawStringWithShadow(interval, HudManager.getClickStatsX(interval), HudManager.getClickStatsY(), 0xFFFFFF)
+        fr.drawStringWithShadow(hold, HudManager.getClickStatsX(hold), HudManager.getClickStatsY() + fr.FONT_HEIGHT, 0xFFFFFF)
     }
 }

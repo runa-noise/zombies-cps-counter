@@ -8,7 +8,7 @@ import com.sun.jna.platform.win32.WinUser.*
 import kr.runanoise.zombiescpscounter.Counter
 import kr.runanoise.zombiescpscounter.config.ZccConfig
 import kr.runanoise.zombiescpscounter.fr
-import kr.runanoise.zombiescpscounter.hudeditor.HudUtils
+import kr.runanoise.zombiescpscounter.hudeditor.HudManager
 import kr.runanoise.zombiescpscounter.key
 import net.minecraft.client.Minecraft
 import net.minecraftforge.client.event.MouseEvent
@@ -61,8 +61,8 @@ object DualCpsCounter {
         val total = if (offset == Long.MAX_VALUE) 0 else total.count(now - offset)
         val direct = if (hookReady) min(direct.count(now), total).toString() else "N/A"
 
-        fr.drawStringWithShadow("Total CPS: $total", HudUtils.getDualCpsCounterX("Total CPS: $total"), HudUtils.getDualCpsCounterY(), 0xFFFFFF)
-        fr.drawStringWithShadow("Direct CPS: $direct", HudUtils.getDualCpsCounterX("Direct CPS: $direct"), HudUtils.getDualCpsCounterY() + fr.FONT_HEIGHT, 0xFFFFFF)
+        fr.drawStringWithShadow("Total CPS: $total", HudManager.getDualCpsCounterX("Total CPS: $total"), HudManager.getDualCpsCounterY(), 0xFFFFFF)
+        fr.drawStringWithShadow("Direct CPS: $direct", HudManager.getDualCpsCounterX("Direct CPS: $direct"), HudManager.getDualCpsCounterY() + fr.FONT_HEIGHT, 0xFFFFFF)
     }
 
     interface MouseProc : HOOKPROC {

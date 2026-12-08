@@ -21,7 +21,7 @@ class HudElement(
     val centerX get() = absoluteX + width / 2
     val centerY get() = absoluteY + height / 2
 
-    fun isMouseOver(mouseX: Int, mouseY: Int) = mouseX in absoluteX..absoluteX + width && mouseY in absoluteY..absoluteY + height
+    fun isMouseHover(mouseX: Int, mouseY: Int) = mouseX in absoluteX..absoluteX + width && mouseY in absoluteY..absoluteY + height
 
     fun render(isSelected: Boolean = false) {
         if (noText) {

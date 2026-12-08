@@ -2,7 +2,7 @@ package kr.runanoise.zombiescpscounter.features
 
 import kr.runanoise.zombiescpscounter.SECOND
 import kr.runanoise.zombiescpscounter.config.ZccConfig
-import kr.runanoise.zombiescpscounter.hudeditor.HudUtils
+import kr.runanoise.zombiescpscounter.hudeditor.HudManager
 import kr.runanoise.zombiescpscounter.key
 import net.minecraft.client.gui.Gui
 import net.minecraftforge.client.event.MouseEvent
@@ -52,8 +52,8 @@ object ClickTimeline {
             if (p[1] >= 0 && now - p[1] > SECOND) iterator.remove()
         }
 
-        val x = HudUtils.getClickTimelineX()
-        val y = HudUtils.getClickTimelineY()
+        val x = HudManager.getClickTimelineX()
+        val y = HudManager.getClickTimelineY()
         val width = 200
         Gui.drawRect(x, y, x + width, y + 10, 0x80000000.toInt())
         for (p in presses) {
