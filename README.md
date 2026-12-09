@@ -2,6 +2,10 @@
 # Zombies CPS Counter
 Download: [Latest version](https://github.com/runa-noise/zombies-cps-counter/releases/latest), [All versions](https://github.com/runa-noise/zombies-cps-counter/releases)
 
+A client-side mod for Hypixel Zombies. It provides CPS-related data that can serve as supporting evidence of legitimate play.
+
+However, this mod alone **cannot** fully prove that a player is legit.
+
 ## Features
 - Disable each feature individually in the config.
 - To change the position of the HUD, use /zcc command.
@@ -29,7 +33,6 @@ Download: [Latest version](https://github.com/runa-noise/zombies-cps-counter/rel
 - CV (Coefficient of Variation) is the standard deviation divided by the mean. A lower value means more consistent timing.
 - Statistics are shown only when there are at least 5 samples.
 - CV is shown as "-" when the mean is 0.
-- These values are for reference only and **do not** prove whether an auto clicker was used.
 
 ## License
 This project is licensed under the MIT License as specified in the [LICENSE](LICENSE) file.<br>
@@ -37,6 +40,10 @@ It allows for personal use, modification, distribution, and commercial use under
 and copyright notice, and it comes with no warranty or liability.
 
 ## Changelog
+
+### 1.1.0
+12-09-2026
+- Change HUD editor.
 
 ### 1.0.0
 12-05-2026
