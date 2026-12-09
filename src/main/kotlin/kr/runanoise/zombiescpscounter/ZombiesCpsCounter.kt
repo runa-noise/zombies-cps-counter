@@ -15,7 +15,7 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent
 
 const val MODID = "zombiescpscounter"
 const val NAME = "Zombies CPS Counter"
-const val VERSION = "1.1.0"
+const val VERSION = "1.1.1"
 
 @Mod(modid = MODID, name = NAME, version = VERSION, guiFactory = "kr.runanoise.zombiescpscounter.config.ZccGuiFactory", clientSideOnly = true)
 class ZombiesCpsCounter {

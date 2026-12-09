@@ -41,6 +41,12 @@ and copyright notice, and it comes with no warranty or liability.
 
 ## Changelog
 
+### 1.1.1
+12-10-2026
+- Fix bugs.
+  - anchor is not saved.
+  - default pos is not saved as negative value.
+
 ### 1.1.0
 12-09-2026
 - Change HUD editor.
