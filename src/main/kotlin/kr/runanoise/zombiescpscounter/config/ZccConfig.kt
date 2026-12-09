@@ -85,9 +85,9 @@ object ZccConfig {
             }
 
             fun save(name: String) {
-                config.get("HUD", "$name Anchor", anchor.name).set(anchor.name)
-                config.get("HUD", "$name X", x).set(x)
-                config.get("HUD", "$name Y", y).set(y)
+                config.get("HUD", "$name Anchor", HudAnchor.TOP_LEFT.name).set(anchor.name)
+                config.get("HUD", "$name X", -1.0).set(x)
+                config.get("HUD", "$name Y", -1.0).set(y)
             }
 
             fun set(hudElement: HudElement) {

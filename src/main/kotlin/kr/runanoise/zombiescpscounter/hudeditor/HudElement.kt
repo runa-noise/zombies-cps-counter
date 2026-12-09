@@ -20,6 +20,10 @@ class HudElement(
 ) {
     var anchor = anchor
         set(value) {
+            if (x < 0 && y < 0) {
+                field = value
+                return
+            }
             val l = absoluteX
             val t = absoluteY
             field = value
