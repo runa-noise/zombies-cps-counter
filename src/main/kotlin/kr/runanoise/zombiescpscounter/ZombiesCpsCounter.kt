@@ -5,6 +5,7 @@ import kr.runanoise.zombiescpscounter.features.ClickStats
 import kr.runanoise.zombiescpscounter.features.ClickTimeline
 import kr.runanoise.zombiescpscounter.features.DualCpsCounter
 import kr.runanoise.zombiescpscounter.features.MouseIndicator
+import kr.runanoise.zombiescpscounter.hudeditor.HudManager
 import net.minecraftforge.client.ClientCommandHandler
 import net.minecraftforge.common.MinecraftForge
 import net.minecraftforge.common.config.Configuration
@@ -38,6 +39,7 @@ class ZombiesCpsCounter {
 
     @Mod.EventHandler
     fun postInit(@Suppress("unused") event: FMLInitializationEvent) {
+        HudManager.reload()
         println("Zombies CPS Counter v$VERSION is loaded.")
     }
 }

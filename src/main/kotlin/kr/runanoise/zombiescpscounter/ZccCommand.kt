@@ -10,7 +10,7 @@ object ZccCommand: CommandBase() {
 
     override fun processCommand(sender: ICommandSender, args: Array<String>) {
         if (sender != mc.thePlayer) return
-        DelayedTask { mc.displayGuiScreen(GuiHudEditor) }
+        DelayedTask { GuiHudEditor.open() }
     }
 
     override fun getRequiredPermissionLevel() = 0

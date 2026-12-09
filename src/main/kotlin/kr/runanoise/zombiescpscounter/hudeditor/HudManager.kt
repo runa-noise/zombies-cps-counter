@@ -2,64 +2,70 @@ package kr.runanoise.zombiescpscounter.hudeditor
 
 import kr.runanoise.zombiescpscounter.config.ZccConfig
 import kr.runanoise.zombiescpscounter.fr
-import kr.runanoise.zombiescpscounter.getX
 
 object HudManager {
-    val hudElements = mutableListOf(
-        HudElement(listOf(), ZccConfig.hud.clickTimelineX, ZccConfig.hud.clickTimelineY, 200, 10, 1, 1, true),
-        HudElement(listOf("§cKey released"), ZccConfig.hud.mouseIndicatorX, ZccConfig.hud.mouseIndicatorY, fr.getStringWidth("Key released"), fr.FONT_HEIGHT, 1, 15),
-        HudElement(listOf("Total CPS: 12", "Direct CPS: 12"), ZccConfig.hud.dualCpsCounterX, ZccConfig.hud.dualCpsCounterY, fr.getStringWidth("Direct CPS: 12"), fr.FONT_HEIGHT * 2, 1, 28),
-        HudElement(listOf("Interval: 78.1±11.6ms CV 15% (n=12)", "Hold: 30.0±10.5ms CV 35% (n=12)"), ZccConfig.hud.clickStatsX, ZccConfig.hud.clickStatsY, fr.getStringWidth("Interval: 78.1±11.6ms CV 15% (n=12)"), fr.FONT_HEIGHT * 2, 1, 50)
-    )
+    private val hudElements = mutableListOf<HudElement>()
+    var editing: List<HudElement> = emptyList()
+        private set
+
+    private fun create(): List<HudElement> {
+        val h = ZccConfig.hud
+        return listOf(
+            HudElement(listOf(),
+                h.clickTimeline.anchor, h.clickTimeline.x, ZccConfig.hud.clickTimeline.y,
+                200, 10, 1, 1, true
+            ),
+            HudElement(
+                listOf("§cKey released"),
+                h.mouseIndicator.anchor, h.mouseIndicator.x, h.mouseIndicator.y,
+                fr.getStringWidth("Key released"),
+                fr.FONT_HEIGHT, 1, 15
+            ),
+            HudElement(
+                listOf("Total CPS: 12", "Direct CPS: 12"),
+                h.dualCpsCounter.anchor, h.dualCpsCounter.x, h.dualCpsCounter.y,
+                fr.getStringWidth("Direct CPS: 12"), fr.FONT_HEIGHT * 2, 1, 28
+            ),
+            HudElement(
+                listOf("Interval: 78.1±11.6ms CV 15% (n=12)", "Hold: 30.0±10.5ms CV 35% (n=12)"),
+                h.clickStats.anchor, h.clickStats.x, h.clickStats.y,
+                fr.getStringWidth("Interval: 78.1±11.6ms CV 15% (n=12)"), fr.FONT_HEIGHT * 2, 1, 50
+            )
+        )
+    }
 
     fun reload() {
         hudElements.clear()
-        hudElements += HudElement(listOf(), ZccConfig.hud.clickTimelineX, ZccConfig.hud.clickTimelineY, 200, 10, 1, 1, true)
-        hudElements += HudElement(listOf("§cKey released"), ZccConfig.hud.mouseIndicatorX, ZccConfig.hud.mouseIndicatorY, fr.getStringWidth("Key released"), fr.FONT_HEIGHT, 1, 15)
-        hudElements += HudElement(listOf("Total CPS: 12", "Direct CPS: 12"), ZccConfig.hud.dualCpsCounterX, ZccConfig.hud.dualCpsCounterY, fr.getStringWidth("Direct CPS: 12"), fr.FONT_HEIGHT * 2, 1, 28)
-        hudElements += HudElement(listOf("Interval: 78.1±11.6ms CV 15% (n=12)", "Hold: 30.0±10.5ms CV 35% (n=12)"), ZccConfig.hud.clickStatsX, ZccConfig.hud.clickStatsY, fr.getStringWidth("Interval: 78.1±11.6ms CV 15% (n=12)"), fr.FONT_HEIGHT * 2, 1, 50)
+        hudElements += create()
+    }
+
+    fun startEditing() {
+        editing = create()
     }
 
     fun reset() {
-        hudElements.forEach { it.reset() }
+        editing.forEach { it.reset() }
     }
 
     fun save() {
-        ZccConfig.hud.clickTimelineX = hudElements[0].x
-        ZccConfig.hud.clickTimelineY = hudElements[0].y
-        ZccConfig.hud.mouseIndicatorX = hudElements[1].x
-        ZccConfig.hud.mouseIndicatorY = hudElements[1].y
-        ZccConfig.hud.dualCpsCounterX = hudElements[2].x
-        ZccConfig.hud.dualCpsCounterY = hudElements[2].y
-        ZccConfig.hud.clickStatsX = hudElements[3].x
-        ZccConfig.hud.clickStatsY = hudElements[3].y
-        ZccConfig.hud.save()
+        val h = ZccConfig.hud
+        h.clickTimeline.set(editing[0])
+        h.mouseIndicator.set(editing[1])
+        h.dualCpsCounter.set(editing[2])
+        h.clickStats.set(editing[3])
+        h.save()
+        reload()
     }
 
-    fun getClickTimelineX() = hudElements[0].let {
-        if (it.x < 0) it.absoluteX
-        else it.absoluteX
-    }
+    fun getClickTimelineX() = hudElements[0].absoluteX
     fun getClickTimelineY() = hudElements[0].absoluteY
 
-    fun getMouseIndicatorX(text: String) = hudElements[1].let {
-        if (it.x < 0) it.absoluteX.toFloat()
-        else if (it.centerX <= getX() / 2) it.absoluteX.toFloat()
-        else (it.absoluteX + it.width - fr.getStringWidth(text)).toFloat()
-    }
-    fun getMouseIndicatorY() = hudElements[1].absoluteY.toFloat()
+    fun getMouseIndicatorX(text: String) = hudElements[1].textX(text)
+    fun getMouseIndicatorY(lines: Int = 1) = hudElements[1].textY(lines)
 
-    fun getDualCpsCounterX(text: String) = hudElements[2].let {
-        if (it.x < 0) it.absoluteX.toFloat()
-        else if (it.centerX <= getX() / 2) it.absoluteX.toFloat()
-        else (it.absoluteX + it.width - fr.getStringWidth(text)).toFloat()
-    }
-    fun getDualCpsCounterY() = hudElements[2].absoluteY.toFloat()
+    fun getDualCpsCounterX(text: String) = hudElements[2].textX(text)
+    fun getDualCpsCounterY(lines: Int = 1) = hudElements[2].textY(lines)
 
-    fun getClickStatsX(text: String) = hudElements[3].let {
-        if (it.x < 0) it.absoluteX.toFloat()
-        else if (it.centerX <= getX() / 2) it.absoluteX.toFloat()
-        else (it.absoluteX + it.width - fr.getStringWidth(text)).toFloat()
-    }
-    fun getClickStatsY() = hudElements[3].absoluteY.toFloat()
+    fun getClickStatsX(text: String) = hudElements[3].textX(text)
+    fun getClickStatsY(lines: Int = 1) = hudElements[3].textY(lines)
 }

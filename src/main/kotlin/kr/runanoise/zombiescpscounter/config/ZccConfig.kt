@@ -1,7 +1,9 @@
 package kr.runanoise.zombiescpscounter.config
 
 import kr.runanoise.zombiescpscounter.DetectedButton
+import kr.runanoise.zombiescpscounter.HudAnchor
 import kr.runanoise.zombiescpscounter.MODID
+import kr.runanoise.zombiescpscounter.hudeditor.HudElement
 import net.minecraftforge.common.config.ConfigElement
 import net.minecraftforge.common.config.Configuration
 import net.minecraftforge.common.config.Property
@@ -33,14 +35,7 @@ object ZccConfig {
         showDualCpsCounter = addOption(config.get("General", "Show Dual CPS Counter", true, "Whether to show the dual CPS counter")).boolean
         showClickStats = addOption(config.get("General", "Show Click Stats", true, "Whether to show the click stats")).boolean
 
-        hud.clickTimelineX = config.get("HUD", "Click Timeline X", -1.0).double
-        hud.clickTimelineY = config.get("HUD", "Click Timeline Y", -1.0).double
-        hud.mouseIndicatorX = config.get("HUD", "Mouse Indicator X", -1.0).double
-        hud.mouseIndicatorY = config.get("HUD", "Mouse Indicator Y", -1.0).double
-        hud.dualCpsCounterX = config.get("HUD", "Dual CPS Counter X", -1.0).double
-        hud.dualCpsCounterY = config.get("HUD", "Dual CPS Counter Y", -1.0).double
-        hud.clickStatsX = config.get("HUD", "Click Stats X", -1.0).double
-        hud.clickStatsY = config.get("HUD", "Click Stats Y", -1.0).double
+        hud.sync()
     }
 
     private fun addOption(prop: Property): Property {
@@ -61,28 +56,45 @@ object ZccConfig {
     fun getElements() = options.values.toList()
 
     class HudConfig {
-        var clickTimelineX = -1.0
-        var clickTimelineY = -1.0
+        val clickTimeline = Pos()
+        val mouseIndicator = Pos()
+        val dualCpsCounter = Pos()
+        val clickStats = Pos()
 
-        var mouseIndicatorX = -1.0
-        var mouseIndicatorY = -1.0
-
-        var dualCpsCounterX = -1.0
-        var dualCpsCounterY = -1.0
-
-        var clickStatsX = -1.0
-        var clickStatsY = -1.0
-
+        fun sync() {
+            clickTimeline.sync("Click Timeline")
+            mouseIndicator.sync("Mouse Indicator")
+            dualCpsCounter.sync("Dual CPS Counter")
+            clickStats.sync("Click Stats")
+        }
         fun save() {
-            config.get("HUD", "Click Timeline X", -1.0).set(clickTimelineX)
-            config.get("HUD", "Click Timeline Y", -1.0).set(clickTimelineY)
-            config.get("HUD", "Mouse Indicator X", -1.0).set(mouseIndicatorX)
-            config.get("HUD", "Mouse Indicator Y", -1.0).set(mouseIndicatorY)
-            config.get("HUD", "Dual CPS Counter X", -1.0).set(dualCpsCounterX)
-            config.get("HUD", "Dual CPS Counter Y", -1.0).set(dualCpsCounterY)
-            config.get("HUD", "Click Stats X", -1.0).set(clickStatsX)
-            config.get("HUD", "Click Stats Y", -1.0).set(clickStatsY)
+            clickTimeline.save("Click Timeline")
+            mouseIndicator.save("Mouse Indicator")
+            dualCpsCounter.save("Dual CPS Counter")
+            clickStats.save("Click Stats")
             config.save()
+        }
+
+        data class Pos(var anchor: HudAnchor, var x: Double, var y: Double) {
+            constructor(): this(HudAnchor.TOP_LEFT, -1.0, -1.0)
+
+            fun sync(name: String) {
+                anchor = HudAnchor.fromText(config.get("HUD", "$name Anchor", HudAnchor.TOP_LEFT.name).string)
+                x = config.get("HUD", "$name X", -1.0).double
+                y = config.get("HUD", "$name Y", -1.0).double
+            }
+
+            fun save(name: String) {
+                config.get("HUD", "$name Anchor", anchor.name).set(anchor.name)
+                config.get("HUD", "$name X", x).set(x)
+                config.get("HUD", "$name Y", y).set(y)
+            }
+
+            fun set(hudElement: HudElement) {
+                anchor = hudElement.anchor
+                x = hudElement.x
+                y = hudElement.y
+            }
         }
     }
 }
