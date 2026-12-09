@@ -6,6 +6,8 @@ A client-side mod for Hypixel Zombies. It provides CPS-related data that can ser
 
 However, this mod alone **cannot** fully prove that a player is legit.
 
+This mod can also be used in other games or on other servers.
+
 ## Features
 - Disable each feature individually in the config.
 - To change the position of the HUD, use /zcc command.
@@ -24,6 +26,7 @@ However, this mod alone **cannot** fully prove that a player is legit.
 - "Direct CPS" counts the clicks detected by a Windows mouse hook, excluding any clicks with an injected flag.
   However, this **does not** prove that the clicks came from the player's own physical input.
 - "Direct CPS" is only available on Windows.
+- Since the two CPS values ​​are detected at different points in time, a discrepancy can occur even without the use of cheats.
 
 ### Click Stats
 - It shows statistics for clicks over the last second.
