@@ -44,6 +44,11 @@ and copyright notice, and it comes with no warranty or liability.
 
 ## Changelog
 
+### 1.1.2
+12-10-2026
+- Fix a bug.
+  - anchor is not loaded from config.
+
 ### 1.1.1
 12-10-2026
 - Fix bugs.
