@@ -21,7 +21,7 @@ enum class HudAnchor(val right: Boolean, val bottom: Boolean, val label: String)
     fun withBottom(bottom: Boolean) = of(right, bottom)
 
     companion object {
-        fun fromText(text: String) = entries.firstOrNull { it.label == text } ?: TOP_LEFT
+        fun fromText(text: String) = entries.firstOrNull { it.name == text } ?: TOP_LEFT
         fun of(right: Boolean, bottom: Boolean) = entries.firstOrNull { it.right == right && it.bottom == bottom } ?: TOP_LEFT
     }
 }
